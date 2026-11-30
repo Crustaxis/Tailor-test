@@ -6,7 +6,7 @@
 
 <p align="center"><img src="docs/img/demo.gif" alt="Demo de Tailor-test: proyecto de ejemplo, examen y resultados" width="300"></p>
 
-**▶️ Pruébala ya: [crustaxis.github.io/Exam_producer](https://crustaxis.github.io/Exam_producer/)** — sin registro, desde el móvil o el ordenador.
+**▶️ Pruébala ya: [crustaxis.github.io/Tailor-test](https://crustaxis.github.io/Tailor-test/)** — sin registro, desde el móvil o el ordenador.
 
 **Tailor-test** es una app web libre y gratuita para preparar exámenes tipo test de cualquier materia:
 razonamiento verbal, numérico y abstracto, temarios de oposiciones, asignaturas, certificaciones…
