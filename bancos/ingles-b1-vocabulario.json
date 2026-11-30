@@ -1,0 +1,262 @@
+{
+  "format": "tailor-test/questions",
+  "version": 1,
+  "questions": [
+    {
+      "question": "Please _____ an umbrella with you; it might rain.",
+      "options": [
+        "take",
+        "borrow",
+        "catch",
+        "wear"
+      ],
+      "answer": 0,
+      "explanation": "«Take an umbrella with you» significa llevar un paraguas contigo.",
+      "difficulty": 2,
+      "tags": [
+        "inglés B1",
+        "viajes"
+      ]
+    },
+    {
+      "question": "The train was _____ for twenty minutes because of a technical problem.",
+      "options": [
+        "empty",
+        "delayed",
+        "crowded",
+        "direct"
+      ],
+      "answer": 1,
+      "explanation": "«Delayed» significa que el tren salió o llegó con retraso.",
+      "difficulty": 2,
+      "tags": [
+        "inglés B1",
+        "transporte"
+      ]
+    },
+    {
+      "question": "Could you _____ me your pen? I need to write down an address.",
+      "options": [
+        "owe",
+        "borrow",
+        "lend",
+        "spend"
+      ],
+      "answer": 2,
+      "explanation": "«Lend» significa prestar algo a otra persona; «borrow» significa pedirlo prestado.",
+      "difficulty": 2,
+      "tags": [
+        "inglés B1",
+        "vida cotidiana"
+      ]
+    },
+    {
+      "question": "I need to make an _____ with the dentist for next Tuesday.",
+      "options": [
+        "offer",
+        "arrangement",
+        "invitation",
+        "appointment"
+      ],
+      "answer": 3,
+      "explanation": "«Make an appointment» significa concertar una cita profesional.",
+      "difficulty": 2,
+      "tags": [
+        "inglés B1",
+        "salud"
+      ]
+    },
+    {
+      "question": "My suitcase is too heavy. I need to _____ some clothes from it.",
+      "options": [
+        "remove",
+        "collect",
+        "deliver",
+        "replace"
+      ],
+      "answer": 0,
+      "explanation": "«Remove» significa quitar algo de un lugar.",
+      "difficulty": 2,
+      "tags": [
+        "inglés B1",
+        "viajes"
+      ]
+    },
+    {
+      "question": "The hotel room was quiet and _____, so we slept very well.",
+      "options": [
+        "nervous",
+        "comfortable",
+        "careless",
+        "dangerous"
+      ],
+      "answer": 1,
+      "explanation": "«Comfortable» significa cómodo o confortable.",
+      "difficulty": 2,
+      "tags": [
+        "inglés B1",
+        "viajes"
+      ]
+    },
+    {
+      "question": "Lucy is looking for a new job because she wants to _____ more money.",
+      "options": [
+        "save",
+        "charge",
+        "earn",
+        "cost"
+      ],
+      "answer": 2,
+      "explanation": "«Earn money» significa ganar dinero mediante el trabajo.",
+      "difficulty": 2,
+      "tags": [
+        "inglés B1",
+        "trabajo"
+      ]
+    },
+    {
+      "question": "You can get your money back if you keep the original _____.",
+      "options": [
+        "recipe",
+        "passport",
+        "menu",
+        "receipt"
+      ],
+      "answer": 3,
+      "explanation": "«Receipt» es el recibo o justificante de compra.",
+      "difficulty": 2,
+      "tags": [
+        "inglés B1",
+        "compras"
+      ]
+    },
+    {
+      "question": "The school trip was _____ because the weather was too dangerous.",
+      "options": [
+        "cancelled",
+        "invited",
+        "joined",
+        "entered"
+      ],
+      "answer": 0,
+      "explanation": "«Cancelled» significa cancelado o anulado.",
+      "difficulty": 2,
+      "tags": [
+        "inglés B1",
+        "eventos"
+      ]
+    },
+    {
+      "question": "We were _____ to hear that everyone had arrived safely after the storm.",
+      "options": [
+        "jealous",
+        "relieved",
+        "bored",
+        "ashamed"
+      ],
+      "answer": 1,
+      "explanation": "«Relieved» expresa alivio cuando desaparece una preocupación.",
+      "difficulty": 2,
+      "tags": [
+        "inglés B1",
+        "emociones"
+      ]
+    },
+    {
+      "question": "I don't have enough cash, so I'll pay _____ card.",
+      "options": [
+        "from",
+        "into",
+        "by",
+        "under"
+      ],
+      "answer": 2,
+      "explanation": "La expresión habitual es «pay by card», pagar con tarjeta.",
+      "difficulty": 2,
+      "tags": [
+        "inglés B1",
+        "compras"
+      ]
+    },
+    {
+      "question": "The instructions were difficult to understand, so I asked the teacher to _____ them.",
+      "options": [
+        "hide",
+        "avoid",
+        "invent",
+        "explain"
+      ],
+      "answer": 3,
+      "explanation": "«Explain» significa aclarar o explicar algo para que se entienda.",
+      "difficulty": 2,
+      "tags": [
+        "inglés B1",
+        "educación"
+      ]
+    },
+    {
+      "question": "We should _____ the rubbish into recycling bins.",
+      "options": [
+        "separate",
+        "repair",
+        "fold",
+        "reduce"
+      ],
+      "answer": 0,
+      "explanation": "«Separate» significa separar o clasificar los residuos en distintos grupos.",
+      "difficulty": 2,
+      "tags": [
+        "inglés B1",
+        "medio ambiente"
+      ]
+    },
+    {
+      "question": "The library is _____ on Sundays, so we can only return our books on Monday.",
+      "options": [
+        "busy",
+        "closed",
+        "free",
+        "modern"
+      ],
+      "answer": 1,
+      "explanation": "«Closed» significa cerrado; por eso no se pueden devolver los libros el domingo.",
+      "difficulty": 2,
+      "tags": [
+        "inglés B1",
+        "vida cotidiana"
+      ]
+    },
+    {
+      "question": "After walking uphill for three hours, we finally reached the _____.",
+      "options": [
+        "entrance",
+        "valley",
+        "top",
+        "bottom"
+      ],
+      "answer": 2,
+      "explanation": "«Reach the top» significa llegar a la cima.",
+      "difficulty": 2,
+      "tags": [
+        "inglés B1",
+        "naturaleza"
+      ]
+    },
+    {
+      "question": "In the interview, the manager asked about my previous work _____.",
+      "options": [
+        "equipment",
+        "holiday",
+        "uniform",
+        "experience"
+      ],
+      "answer": 3,
+      "explanation": "«Work experience» se refiere a la experiencia laboral previa.",
+      "difficulty": 2,
+      "tags": [
+        "inglés B1",
+        "trabajo"
+      ]
+    }
+  ]
+}
