@@ -24,3 +24,4 @@ Reglas:
 | Archivo | Materia | Preguntas | Autor/a |
 |---|---|---|---|
 | [ejemplo-razonamiento-numerico.json](ejemplo-razonamiento-numerico.json) | Razonamiento numérico (ejemplo) | 5 | @Crustaxis |
+| [ingles-b1-vocabulario.json](ingles-b1-vocabulario.json) | Inglés B1 — vocabulario | 16 | @Crustaxis |
