@@ -4,18 +4,20 @@
 **No hace falta pedir permiso ni ser colaborador del repositorio**: cualquier persona con cuenta de GitHub
 puede proponer cambios con un *fork* y un *pull request* (PR).
 
-> 🇬🇧 English speakers: see [CONTRIBUTING.en.md](CONTRIBUTING.en.md) if it exists, or just open an issue in
-> English — it's welcome.
+> 🇬🇧 **English speakers:** you don't need Spanish. Fork the repo, pick a
+> [good first issue](https://github.com/Crustaxis/Tailor-test/labels/good%20first%20issue) (each one has an English
+> summary), comment *“I'll take it”* and open a pull request. Run `npm test && npm run build` before pushing.
+> Issues, comments and PRs in English are welcome.
 
 > 🐣 ¿Primera vez en GitHub? Empieza por la [guía rápida de 5 minutos](docs/PRIMERA-CONTRIBUCION.md).
 
 ## ¿Por dónde empiezo?
 
 - **Programar**: busca los *issues* con la etiqueta
-  [`good first issue`](https://github.com/Crustaxis/Exam_producer/labels/good%20first%20issue). Están pensados
+  [`good first issue`](https://github.com/Crustaxis/Tailor-test/labels/good%20first%20issue). Están pensados
   para una primera contribución y explican qué archivo tocar.
 - **Sin programar**: los *issues* con la etiqueta
-  [`sin código`](https://github.com/Crustaxis/Exam_producer/labels/sin%20c%C3%B3digo) se hacen desde el
+  [`sin código`](https://github.com/Crustaxis/Tailor-test/labels/sin%20c%C3%B3digo) se hacen desde el
   navegador: bancos de preguntas, traducciones, documentación.
 - Comenta en el *issue* «me lo pido» para que nadie más lo empiece a la vez.
 
@@ -38,8 +40,8 @@ Requisitos: [Git](https://git-scm.com) y [Node.js](https://nodejs.org) 22 o supe
 2. Clona **tu copia**, no la original:
 
    ```bash
-   git clone https://github.com/TU-USUARIO/Exam_producer.git
-   cd Exam_producer
+   git clone https://github.com/TU-USUARIO/Tailor-test.git
+   cd Tailor-test
    npm install
    git checkout -b mi-mejora
    ```
