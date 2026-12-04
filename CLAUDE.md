@@ -24,7 +24,7 @@ Lee `docs/ARQUITECTURA.md` antes de cambios de estructura.
 Cuando te pidan eso (o algo parecido: «siguiente tarea», «el siguiente de la lista»):
 
 1. Abre `docs/TAREAS.md` y toma la **primera** casilla sin marcar (`- [ ]`). Haz solo esa.
-2. Antes de empezar, comprueba con `gh api repos/Crustaxis/Exam_producer/pulls` que no haya ya un PR abierto
+2. Antes de empezar, comprueba con `gh api repos/Crustaxis/Tailor-test/pulls` que no haya ya un PR abierto
    para esa tarea; si lo hay, pasa a la siguiente.
 3. Crea una rama nueva desde `main` actualizado (p. ej. `docs/...`, `feat/...`, `test/...`, `chore/...`).
 4. Haz el cambio siguiendo las reglas de arriba; `npm test` y `npm run build` deben pasar.

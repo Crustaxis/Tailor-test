@@ -1,6 +1,6 @@
 # Tu primera contribución en 5 minutos 🙌
 
-1. Elige una tarea en [Issues](https://github.com/Crustaxis/Exam_producer/issues) y comenta «me lo pido».
+1. Elige una tarea en [Issues](https://github.com/Crustaxis/Tailor-test/issues) y comenta «me lo pido».
 2. Abre el archivo que dice la tarea, pulsa el lápiz ✏️ y haz el cambio.
 3. Pulsa **Commit changes** → **Create pull request**.
 
