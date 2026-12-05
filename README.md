@@ -1,3 +1,5 @@
+🌍 [English](README.en.md)
+
 # Tailor-test · Tests a medida
 
 [![CI](https://github.com/Crustaxis/Tailor-test/actions/workflows/ci.yml/badge.svg)](https://github.com/Crustaxis/Tailor-test/actions/workflows/ci.yml)
