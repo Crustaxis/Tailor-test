@@ -89,6 +89,7 @@ pedir permiso: la [guía de contribución](CONTRIBUTING.md) lo explica paso a pa
 
 - [@Crustaxis](https://github.com/Crustaxis) — autor
 - [@jjosec16](https://github.com/jjosec16) — tiempo real en los resultados ([#1](https://github.com/Crustaxis/Tailor-test/pull/1))
+- [@jainkanika05](https://github.com/jainkanika05) — README en inglés ([#31](https://github.com/Crustaxis/Tailor-test/pull/31))
 
 <!-- Al fusionar un PR de alguien nuevo, añade su línea aquí. -->
 
