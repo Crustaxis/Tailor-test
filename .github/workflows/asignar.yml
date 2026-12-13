@@ -1,0 +1,36 @@
+name: Asignar tarea
+
+# Cuando alguien comenta «me lo pido» / "I'll take it" / "/assign" en un issue libre,
+# se le asigna automáticamente y se le responde con los siguientes pasos.
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+
+jobs:
+  assign:
+    if: ${{ !github.event.issue.pull_request && github.event.issue.state == 'open' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.comment.body.toLowerCase();
+            const wants = /(me lo pido|i'?ll take it|i will take it|\/assign|can i work on|i'?d like to work|i would like to work)/.test(body);
+            if (!wants) return;
+            const issue = context.payload.issue;
+            const user = context.payload.comment.user.login;
+            if (context.payload.comment.user.type === 'Bot') return;
+            const { owner, repo } = context.repo;
+            if (issue.assignees.length > 0) {
+              const who = issue.assignees.map(a => '@' + a.login).join(', ');
+              await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
+                body: `Esta tarea ya la tiene ${who}. Mira otras libres en [good first issue](https://github.com/${owner}/${repo}/labels/good%20first%20issue).\n\n🇬🇧 This one is already taken by ${who}. Pick another [good first issue](https://github.com/${owner}/${repo}/labels/good%20first%20issue)!` });
+              return;
+            }
+            await github.rest.issues.addAssignees({ owner, repo, issue_number: issue.number, assignees: [user] });
+            await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
+              body: `¡Es tuya, @${user}! 🙌 Haz un *fork*, crea una rama y abre el *pull request* con \`Closes #${issue.number}\` en la descripción. Si te atascas, pregunta aquí.\n\n🇬🇧 It's yours, @${user}! Fork the repo, create a branch and open a pull request with \`Closes #${issue.number}\` in the description. Stuck? Just ask here. [Contributing guide](https://github.com/${owner}/${repo}/blob/main/CONTRIBUTING.md)` });

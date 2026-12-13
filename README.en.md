@@ -87,6 +87,7 @@ Thanks to everyone who has contributed!
 
 - [@Crustaxis](https://github.com/Crustaxis) — author
 - [@jjosec16](https://github.com/jjosec16) — real-time results ([#1](https://github.com/Crustaxis/Tailor-test/pull/1))
+- [@jainkanika05](https://github.com/jainkanika05) — English README ([#31](https://github.com/Crustaxis/Tailor-test/pull/31))
 
 <!-- Al fusionar un PR de alguien nuevo, añade su línea aquí. -->
 
