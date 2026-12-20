@@ -8,6 +8,7 @@ import {
   pickQuestions,
   practiceTemplate,
   scoreItems,
+  wrongQuestionIds,
 } from './exam';
 import { seededRng } from './random';
 import { makeQuestion } from '../test/fixtures';
@@ -98,6 +99,27 @@ describe('answerItem / finishAttempt', () => {
     expect(attempt.result).toMatchObject({ correct: 1, blank: 1 });
     const after = answerItem(attempt, 1, attempt.items[1]!.correctOptionId);
     expect(after.items[1]!.answerOptionId).toBeNull();
+  });
+});
+
+describe('wrongQuestionIds', () => {
+  it('devuelve solo las preguntas falladas, en orden, una vez terminado el intento', () => {
+    let attempt = buildAttempt(practiceTemplate('p1', [], 4), bank, { rng: seededRng(10) });
+    const { items } = attempt;
+    const wrongOption = (item: AttemptItem) => item.options.find((o) => o.id !== item.correctOptionId)!.id;
+    attempt = answerItem(attempt, 0, wrongOption(items[0]!));
+    attempt = answerItem(attempt, 1, items[1]!.correctOptionId);
+    // La tercera pregunta queda en blanco.
+    attempt = answerItem(attempt, 3, wrongOption(items[3]!));
+
+    expect(wrongQuestionIds(attempt)).toEqual([]);
+    expect(wrongQuestionIds(finishAttempt(attempt))).toEqual([items[0]!.questionId, items[3]!.questionId]);
+  });
+
+  it('devuelve una lista vacía si no hay fallos', () => {
+    const attempt = buildAttempt(practiceTemplate('p1', [], 2), bank);
+    const answered = answerItem(attempt, 0, attempt.items[0]!.correctOptionId);
+    expect(wrongQuestionIds(finishAttempt(answered))).toEqual([]);
   });
 });
 

@@ -1,18 +1,22 @@
 import { db } from '../data/db';
 import { repo } from '../data/repo';
-import { buildAttempt, eligibleQuestions, type TemplateForAttempt } from '../domain/exam';
+import { buildAttempt, type TemplateForAttempt } from '../domain/exam';
 
 /**
- * Crea un intento a partir de un tipo de examen y lo guarda.
+ * Crea y guarda un intento, limitado a las preguntas indicadas si se pasan sus ids.
  * Devuelve el id del intento, o lanza un error legible si no hay preguntas.
  */
-export async function startExam(template: TemplateForAttempt): Promise<string> {
-  const questions = await db.questions.where('projectId').equals(template.projectId).toArray();
-  const pool = eligibleQuestions(template, questions);
-  if (pool.length === 0) {
+export async function startExam(template: TemplateForAttempt, questionIds?: readonly string[]): Promise<string> {
+  const questions = questionIds === undefined
+    ? await db.questions.where('projectId').equals(template.projectId).toArray()
+    : await db.questions.where('id').anyOf(questionIds).and((q) => q.projectId === template.projectId).toArray();
+  const attempt = buildAttempt(template, questions);
+  if (attempt.items.length === 0) {
+    if (questionIds !== undefined) {
+      throw new Error('Las preguntas seleccionadas ya no están disponibles en el banco.');
+    }
     throw new Error('No hay preguntas en los temas seleccionados. Añade o genera preguntas primero.');
   }
-  const attempt = buildAttempt(template, questions);
   await repo.saveAttempt(attempt);
   return attempt.id;
 }
