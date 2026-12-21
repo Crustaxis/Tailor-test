@@ -67,12 +67,11 @@ Jeder kann ohne vorherige Erlaubnis Änderungen per Fork und Pull Request vorsch
 
 Vielen Dank an alle, die beigetragen haben!
 
-- [@Crustaxis](https://github.com/Crustaxis) — author
-- [@jjosec16](https://github.com/jjosec16) — real-time results ([#1](https://github.com/Crustaxis/Tailor-test/pull/1))
-- [@jainkanika05](https://github.com/jainkanika05) — English README ([#31](https://github.com/Crustaxis/Tailor-test/pull/31))
+- [@Crustaxis](https://github.com/Crustaxis) — Autor
+- [@jjosec16](https://github.com/jjosec16) — Ergebnisse in Echtzeit ([#1](https://github.com/Crustaxis/Tailor-test/pull/1))
+- [@jainkanika05](https://github.com/jainkanika05) — englische README ([#31](https://github.com/Crustaxis/Tailor-test/pull/31))
+  <!-- Wenn ein PR von jemand Neuem gemergt wird, füge hier eine Zeile hinzu. -->
 
-<!-- Al fusionar un PR de alguien nuevo, añade su línea aquí. -->
+## Lizenz
 
-## License
-
-[MIT](LICENSE): you are free to use, copy, modify and distribute Tailor-test.
+[MIT](LICENSE): Du darfst Tailor-test frei verwenden, kopieren, verändern und weitergeben.
