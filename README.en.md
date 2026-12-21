@@ -6,7 +6,7 @@
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Up For Grabs](https://img.shields.io/badge/up--for--grabs-listed-blue)](https://up-for-grabs.net/#/filters?names=Tailor-test)
 
-<p align="center"><img src="docs/img/demo.gif" alt="Demo of Tailor-test: example project, exam and results" width="300"></p>p>
+<p align="center"><img src="docs/img/demo.gif" alt="Demo of Tailor-test: example project, exam and results" width="300"></p>
 
 **▶️ Try it now: [crustaxis.github.io/Tailor-test](https://crustaxis.github.io/Tailor-test/)** — no sign-up, on mobile or desktop.
 
