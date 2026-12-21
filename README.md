@@ -1,4 +1,4 @@
-🌍 [English](README.en.md)
+🌍 [English](README.en.md) | [Deutsch](README.de.md)
 
 # Tailor-test · Tests a medida
 
