@@ -187,8 +187,8 @@ export function ExamPage() {
           <button className="btn" onClick={() => goTo(index - 1)} disabled={index === 0}>
             ← Anterior
           </button>
-          <button className="btn btn--ghost" style={{ flex: '0 0 auto' }} onClick={() => setShowGrid((s) => !s)} aria-expanded={showGrid}>
-            ☰
+          <button className="btn btn--ghost" style={{ flex: '0 0 auto' }} onClick={() => setShowGrid((s) => !s)} aria-expanded={showGrid} aria-label={showGrid ? 'Ocultar lista de preguntas' : 'Mostrar lista de preguntas'}>
+            <span aria-hidden="true">☰</span>
           </button>
           {isLast ? (
             <button className="btn btn--primary" onClick={onFinishClick}>
