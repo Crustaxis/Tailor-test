@@ -1,17 +1,23 @@
 name: Bienvenida
 
+# Issues: se saluda al momento.
+# Pull requests: GitHub bloquea `pull_request_target` en repos públicos, así que cada
+# 3 horas se revisan los PR abiertos y se saluda a los que aún no tienen bienvenida.
+
 on:
   issues:
     types: [opened]
-  pull_request_target:
-    types: [opened]
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
 
 permissions:
   issues: write
   pull-requests: write
 
 jobs:
-  welcome:
+  issues:
+    if: github.event_name == 'issues'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/first-interaction@v1
@@ -22,9 +28,23 @@ jobs:
             Si quieres resolverlo tú, comenta «me lo pido» y te lo asigno.
 
             🇬🇧 Thanks for your first issue! I'll reply within 1–2 days. Want to work on it? Comment "I'll take it".
-          pr-message: |
-            ¡Gracias por tu primer pull request! 🎉 Lo reviso en 1–2 días. Si la comprobación automática falla,
-            mira el detalle en la pestaña *Checks*; si no sabes arreglarlo, pregunta aquí y te ayudo.
+          pr-message: ' '
 
-            🇬🇧 Thanks for your first pull request! I'll review it within 1–2 days. If a check fails and you're
-            not sure why, just ask here.
+  pull-requests:
+    if: github.event_name != 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const MARK = '<!-- bienvenida-pr -->';
+            const prs = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 });
+            for (const pr of prs) {
+              if (pr.user.login === owner || pr.user.type === 'Bot') continue;
+              const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number, per_page: 100 });
+              if (comments.some(c => c.body && c.body.includes(MARK))) continue;
+              await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body:
+                `${MARK}\n¡Gracias por tu pull request, @${pr.user.login}! 🎉 Lo reviso en 1–2 días. Si la comprobación automática falla, mira el detalle en la pestaña *Checks*; si no sabes arreglarlo, pregunta aquí y te ayudo.\n\n🇬🇧 Thanks for your pull request, @${pr.user.login}! I'll review it within 1–2 days. If a check fails and you're not sure why, just ask here.` });
+              core.info(`Bienvenida en #${pr.number}`);
+            }
