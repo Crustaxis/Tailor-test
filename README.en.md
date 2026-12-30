@@ -84,6 +84,11 @@ Thanks to everyone who has contributed!
 - [@Crustaxis](https://github.com/Crustaxis) — author
 - [@jjosec16](https://github.com/jjosec16) — real-time results ([#1](https://github.com/Crustaxis/Tailor-test/pull/1))
 - [@jainkanika05](https://github.com/jainkanika05) — English README ([#31](https://github.com/Crustaxis/Tailor-test/pull/31))
+- [@Pascalion-EX](https://github.com/Pascalion-EX) — “retry wrong answers only” button ([#41](https://github.com/Crustaxis/Tailor-test/pull/41))
+- [@lhtakagi](https://github.com/lhtakagi) — polished English README and German README ([#42](https://github.com/Crustaxis/Tailor-test/pull/42))
+- [@jeremyjpj0916](https://github.com/jeremyjpj0916) — AI prompt tests ([#45](https://github.com/Crustaxis/Tailor-test/pull/45))
+- [@sarthakshetty94](https://github.com/sarthakshetty94) — exam accessibility ([#46](https://github.com/Crustaxis/Tailor-test/pull/46))
+- [@MakaBaka67](https://github.com/MakaBaka67) — file name tests ([#47](https://github.com/Crustaxis/Tailor-test/pull/47))
 
 <!-- Al fusionar un PR de alguien nuevo, añade su línea aquí. -->
 
