@@ -8,6 +8,7 @@ import {
   pickQuestions,
   practiceTemplate,
   scoreItems,
+  toggleFlag,
   wrongQuestionIds,
 } from './exam';
 import { seededRng } from './random';
@@ -143,5 +144,22 @@ describe('attemptTimeSpent', () => {
   it('es 0 si no se ha dedicado tiempo', () => {
     const attempt = buildAttempt(practiceTemplate('p1', [], 2), bank, { rng: seededRng(9) });
     expect(attemptTimeSpent(attempt)).toBe(0);
+  });
+});
+
+describe('toggleFlag', () => {
+  it('marca una pregunta sin marcar, la desmarca al repetir y no toca las demás', () => {
+    const initial = buildAttempt(practiceTemplate('p1', [], 3), bank, { rng: seededRng(11) });
+    expect(initial.items.map((item) => item.flagged)).toEqual([false, false, false]);
+
+    const flagged = toggleFlag(initial, 1);
+    expect(flagged.items.map((item) => item.flagged)).toEqual([false, true, false]);
+    expect(flagged.items[0]).toEqual(initial.items[0]);
+    expect(flagged.items[2]).toEqual(initial.items[2]);
+
+    const unflagged = toggleFlag(flagged, 1);
+    expect(unflagged.items.map((item) => item.flagged)).toEqual([false, false, false]);
+    expect(unflagged.items[0]).toEqual(initial.items[0]);
+    expect(unflagged.items[2]).toEqual(initial.items[2]);
   });
 });
