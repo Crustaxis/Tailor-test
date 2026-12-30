@@ -90,6 +90,11 @@ pedir permiso: la [guía de contribución](CONTRIBUTING.md) lo explica paso a pa
 - [@Crustaxis](https://github.com/Crustaxis) — autor
 - [@jjosec16](https://github.com/jjosec16) — tiempo real en los resultados ([#1](https://github.com/Crustaxis/Tailor-test/pull/1))
 - [@jainkanika05](https://github.com/jainkanika05) — README en inglés ([#31](https://github.com/Crustaxis/Tailor-test/pull/31))
+- [@Pascalion-EX](https://github.com/Pascalion-EX) — botón «Repetir solo las falladas» ([#41](https://github.com/Crustaxis/Tailor-test/pull/41))
+- [@lhtakagi](https://github.com/lhtakagi) — README en inglés pulido y README en alemán ([#42](https://github.com/Crustaxis/Tailor-test/pull/42))
+- [@jeremyjpj0916](https://github.com/jeremyjpj0916) — tests del prompt de IA ([#45](https://github.com/Crustaxis/Tailor-test/pull/45))
+- [@sarthakshetty94](https://github.com/sarthakshetty94) — accesibilidad del examen ([#46](https://github.com/Crustaxis/Tailor-test/pull/46))
+- [@MakaBaka67](https://github.com/MakaBaka67) — tests de los nombres de archivo ([#47](https://github.com/Crustaxis/Tailor-test/pull/47))
 
 <!-- Al fusionar un PR de alguien nuevo, añade su línea aquí. -->
 
