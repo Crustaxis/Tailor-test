@@ -87,6 +87,7 @@ export function ExamPage() {
   // Atajos de teclado (escritorio): A–F o 1–6 responden; M marca dudosa; flechas navegan.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (!attempt || attempt.finishedAt !== null || e.target instanceof HTMLInputElement) return;
       const item = attempt.items[attempt.currentIndex];
       if (!item) return;
@@ -94,7 +95,7 @@ export function ExamPage() {
       const idx = 'ABCDEF'.indexOf(key) !== -1 ? 'ABCDEF'.indexOf(key) : '123456'.indexOf(key);
       if (idx !== -1 && item.options[idx]) {
         setAttempt((a) => (a ? answerItem(a, a.currentIndex, item.options[idx]!.id) : a));
-      } else if (key === 'M' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      } else if (key === 'M') {
         setAttempt((a) => (a ? toggleFlag(a, a.currentIndex) : a));
       } else if (e.key === 'ArrowRight') goTo(attempt.currentIndex + 1);
       else if (e.key === 'ArrowLeft') goTo(attempt.currentIndex - 1);
