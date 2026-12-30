@@ -64,7 +64,7 @@ export function ExamPage() {
     if (attempt && attempt.finishedAt === null && remaining !== null && remaining <= 0) void finish();
   }, [attempt, remaining, finish]);
 
-  // Atajos de teclado (escritorio): A–F o 1–6 responden; flechas navegan.
+  // Atajos de teclado (escritorio): A–F o 1–6 responden; M marca dudosa; flechas navegan.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (!attempt || attempt.finishedAt !== null || e.target instanceof HTMLInputElement) return;
@@ -74,6 +74,8 @@ export function ExamPage() {
       const idx = 'ABCDEF'.indexOf(key) !== -1 ? 'ABCDEF'.indexOf(key) : '123456'.indexOf(key);
       if (idx !== -1 && item.options[idx]) {
         setAttempt((a) => (a ? answerItem(a, a.currentIndex, item.options[idx]!.id) : a));
+      } else if (key === 'M' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        setAttempt((a) => (a ? toggleFlag(a, a.currentIndex) : a));
       } else if (e.key === 'ArrowRight') goTo(attempt.currentIndex + 1);
       else if (e.key === 'ArrowLeft') goTo(attempt.currentIndex - 1);
     }
@@ -128,6 +130,8 @@ export function ExamPage() {
             className={`btn btn--sm ${item.flagged ? 'btn--primary' : 'btn--ghost'}`}
             onClick={() => setAttempt((a) => (a ? toggleFlag(a, index) : a))}
             aria-pressed={item.flagged}
+            aria-keyshortcuts="M"
+            title="Marcar o desmarcar como dudosa (atajo: M)"
           >
             ⚑ {item.flagged ? 'Marcada' : 'Dudosa'}
           </button>
