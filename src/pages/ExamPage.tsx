@@ -35,6 +35,26 @@ export function ExamPage() {
   latest.current = attempt;
   const finishing = useRef(false);
 
+  // Guardar el tiempo de la pregunta actual al ocultar la app y reiniciar el cronómetro al volver.
+  useEffect(() => {
+    function onVisibilityChange() {
+      if (document.visibilityState === 'hidden') {
+        const a = latest.current;
+        if (!a || a.finishedAt !== null || finishing.current) return;
+        const spent = Date.now() - enteredAt.current;
+        enteredAt.current = Date.now();
+        const updated = addTimeSpent(a, a.currentIndex, spent);
+        latest.current = updated;
+        setAttempt(updated);
+        void repo.saveAttempt(updated);
+      } else if (document.visibilityState === 'visible') {
+        enteredAt.current = Date.now();
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, []);
+
   // Se guarda ANTES de actualizar el estado, para que la pantalla de resultados lo lea ya terminado.
   const finish = useCallback(async () => {
     const a = latest.current;
