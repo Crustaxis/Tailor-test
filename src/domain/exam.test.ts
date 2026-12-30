@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import {
   addTimeSpent,
   answerItem,
+  attemptDeadline,
   attemptTimeSpent,
   buildAttempt,
+  eligibleQuestions,
   finishAttempt,
   pickQuestions,
   practiceTemplate,
@@ -161,5 +163,27 @@ describe('toggleFlag', () => {
     expect(unflagged.items.map((item) => item.flagged)).toEqual([false, false, false]);
     expect(unflagged.items[0]).toEqual(initial.items[0]);
     expect(unflagged.items[2]).toEqual(initial.items[2]);
+  });
+});
+
+describe('attemptDeadline', () => {
+  it('devuelve null cuando el intento no tiene límite de tiempo', () => {
+    expect(attemptDeadline({ startedAt: 1_000, timeLimitMinutes: null })).toBeNull();
+  });
+
+  it('suma los minutos al inicio en milisegundos', () => {
+    expect(attemptDeadline({ startedAt: 1_000, timeLimitMinutes: 90 })).toBe(1_000 + 90 * 60_000);
+  });
+});
+
+describe('eligibleQuestions', () => {
+  it('con topicIds vacío devuelve todas las preguntas', () => {
+    expect(eligibleQuestions({ topicIds: [] }, bank)).toEqual(bank);
+  });
+
+  it('filtra por los temas indicados', () => {
+    const eligible = eligibleQuestions({ topicIds: ['t2'] }, bank);
+    expect(eligible).toHaveLength(3);
+    expect(eligible.every((q) => q.topicId === 't2')).toBe(true);
   });
 });

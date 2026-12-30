@@ -95,6 +95,8 @@ pedir permiso: la [guía de contribución](CONTRIBUTING.md) lo explica paso a pa
 - [@jeremyjpj0916](https://github.com/jeremyjpj0916) — tests del prompt de IA ([#45](https://github.com/Crustaxis/Tailor-test/pull/45))
 - [@sarthakshetty94](https://github.com/sarthakshetty94) — accesibilidad del examen ([#46](https://github.com/Crustaxis/Tailor-test/pull/46))
 - [@MakaBaka67](https://github.com/MakaBaka67) — tests de los nombres de archivo ([#47](https://github.com/Crustaxis/Tailor-test/pull/47))
+- [@DankOMaster](https://github.com/DankOMaster) — atajo «M», guardado del tiempo al ocultar la app, tests y `.editorconfig` ([#57](https://github.com/Crustaxis/Tailor-test/pull/57), [#58](https://github.com/Crustaxis/Tailor-test/pull/58), [#59](https://github.com/Crustaxis/Tailor-test/pull/59), [#60](https://github.com/Crustaxis/Tailor-test/pull/60))
+- [@Fr0styBox](https://github.com/Fr0styBox) — tests del límite de tiempo y del filtro por temas ([#61](https://github.com/Crustaxis/Tailor-test/pull/61))
 
 <!-- Al fusionar un PR de alguien nuevo, añade su línea aquí. -->
 
