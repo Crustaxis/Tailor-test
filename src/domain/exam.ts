@@ -111,6 +111,15 @@ export function buildAttempt(
   };
 }
 
+export function isWrongAnswer(item: AttemptItem): boolean {
+  return item.answerOptionId !== null && item.answerOptionId !== item.correctOptionId;
+}
+
+export function wrongQuestionIds(attempt: Pick<Attempt, 'items' | 'finishedAt'>): string[] {
+  if (attempt.finishedAt === null) return [];
+  return attempt.items.filter(isWrongAnswer).map((item) => item.questionId);
+}
+
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export function scoreItems(
@@ -123,8 +132,8 @@ export function scoreItems(
   let blank = 0;
   for (const item of items) {
     if (item.answerOptionId === null) blank++;
-    else if (item.answerOptionId === item.correctOptionId) correct++;
-    else wrong++;
+    else if (isWrongAnswer(item)) wrong++;
+    else correct++;
   }
   const score = round2(correct * scoring.correct + wrong * scoring.wrong + blank * scoring.blank);
   const maxScore = round2(items.length * scoring.correct);

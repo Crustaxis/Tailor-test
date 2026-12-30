@@ -7,12 +7,9 @@ import { Loading, NotFound, Page } from '../components/Layout';
 import { QuestionView } from '../components/QuestionView';
 import { startExam } from '../app/startExam';
 import { formatDuration, formatNumber } from '../lib/format';
-import { attemptTimeSpent } from '../domain/exam';
-import type { AttemptItem } from '../domain/types';
+import { attemptTimeSpent, isWrongAnswer, practiceTemplate, wrongQuestionIds } from '../domain/exam';
 
 type Filter = 'all' | 'wrong' | 'blank' | 'flagged';
-
-const isWrong = (i: AttemptItem) => i.answerOptionId !== null && i.answerOptionId !== i.correctOptionId;
 
 export function ResultPage() {
   const { attemptId = '' } = useParams();
@@ -32,14 +29,18 @@ export function ResultPage() {
   const r = attempt.result;
   const back = `/p/${attempt.projectId}?tab=historial`;
   const duration = attemptTimeSpent(attempt);
+  const wrongIds = wrongQuestionIds(attempt);
   const items = attempt.items.filter((i) =>
-    filter === 'wrong' ? isWrong(i) : filter === 'blank' ? i.answerOptionId === null : filter === 'flagged' ? i.flagged : true,
+    filter === 'wrong' ? isWrongAnswer(i) : filter === 'blank' ? i.answerOptionId === null : filter === 'flagged' ? i.flagged : true,
   );
 
-  async function onRepeat() {
+  async function onRepeat(questionIds?: string[]) {
     setError(null);
     try {
-      const source = template ?? {
+      const source = questionIds ? {
+        ...practiceTemplate(attempt!.projectId, [], questionIds.length),
+        name: 'Repaso de fallos',
+      } : template ?? {
         projectId: attempt!.projectId,
         name: attempt!.title,
         description: '',
@@ -52,7 +53,7 @@ export function ResultPage() {
         feedback: attempt!.feedback,
         passMarkPercent: attempt!.passMarkPercent,
       };
-      const id = await startExam(source);
+      const id = await startExam(source, questionIds);
       navigate(`/intento/${id}`);
     } catch (e) {
       setError((e as Error).message);
@@ -109,13 +110,18 @@ export function ResultPage() {
 
         {error ? <div className="notice notice--error">{error}</div> : null}
         <div className="grid-2">
-          <button className="btn btn--primary" onClick={onRepeat}>
+          <button className="btn btn--primary" onClick={() => onRepeat()}>
             ↻ Otro igual
           </button>
           <Link to={`/p/${attempt.projectId}`} className="btn">
             Volver al proyecto
           </Link>
         </div>
+        {wrongIds.length > 0 && (
+          <button className="btn btn--block" onClick={() => onRepeat(wrongIds)}>
+            Repetir solo las falladas
+          </button>
+        )}
 
         <h2>Revisión</h2>
         <div className="tabs" role="tablist">
