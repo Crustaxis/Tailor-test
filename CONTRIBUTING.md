@@ -7,7 +7,8 @@ puede proponer cambios con un *fork* y un *pull request* (PR).
 > 🇬🇧 **English speakers:** you don't need Spanish. Fork the repo, pick a
 > [good first issue](https://github.com/Crustaxis/Tailor-test/labels/good%20first%20issue) (each one has an English
 > summary), comment *“I'll take it”* and open a pull request. Run `npm test && npm run build` before pushing.
-> Issues, comments and PRs in English are welcome.
+> Issues, comments and PRs in English are welcome. **First contribution? Please take just one issue**, so there are
+> tasks left for other newcomers. Once it is merged, feel free to take another.
 
 > 🐣 ¿Primera vez en GitHub? Empieza por la [guía rápida de 5 minutos](docs/PRIMERA-CONTRIBUCION.md).
 
@@ -20,6 +21,8 @@ puede proponer cambios con un *fork* y un *pull request* (PR).
   [`sin código`](https://github.com/Crustaxis/Tailor-test/labels/sin%20c%C3%B3digo) se hacen desde el
   navegador: bancos de preguntas, traducciones, documentación.
 - Comenta en el *issue* «me lo pido» para que nadie más lo empiece a la vez.
+- **Si es tu primera vez, coge solo una tarea** y deja las demás para otras personas que también empiezan.
+  Cuando se fusione tu primer PR, puedes seguir con otra.
 
 ## Opción A — Desde el navegador (sin instalar nada)
 
