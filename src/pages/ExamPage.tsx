@@ -194,7 +194,8 @@ export function ExamPage() {
                     it.flagged ? 'qgrid__cell--flag' : '',
                   ].join(' ')}
                   onClick={() => goTo(i)}
-                  aria-label={`Ir a la pregunta ${i + 1}`}
+                  aria-label={`Ir a la pregunta ${i + 1}, ${it.answerOptionId !== null ? 'respondida' : 'sin responder'}${it.flagged ? ', dudosa' : ''}`}
+                  aria-current={i === index ? 'true' : undefined}
                 >
                   {i + 1}
                 </button>
