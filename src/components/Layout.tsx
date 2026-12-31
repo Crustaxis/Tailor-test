@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
 interface PageProps {
@@ -10,6 +10,14 @@ interface PageProps {
 }
 
 export function Page({ title, back, actions, children }: PageProps) {
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = title === 'Tailor-test' ? 'Tailor-test · Tests a medida' : `${title} · Tailor-test`;
+    return () => {
+      document.title = previousTitle;
+    };
+  }, [title]);
+
   return (
     <>
       <header className="app-bar">
