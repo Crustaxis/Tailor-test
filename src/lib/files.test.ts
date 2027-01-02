@@ -18,4 +18,6 @@ describe('slugify', () => {
     expect(slugify(prefix)).toBe(prefix);
     expect(slugify(prefix + 'b'.repeat(50))).toBe(prefix);
   });
+
+  it('no termina en guion al truncar', () => expect(slugify('a'.repeat(49) + ' b')).toBe('a'.repeat(49)));
 });
