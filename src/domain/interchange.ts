@@ -33,16 +33,60 @@ export interface ParsedImport {
   errors: string[];
 }
 
+function isValidJson(raw: string): boolean {
+  try {
+    JSON.parse(raw);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Busca hacia atrás la apertura que corresponde al cierre, respetando las cadenas JSON. */
+function matchingStart(raw: string, end: number): number {
+  const stack: string[] = [];
+  let inString = false;
+  for (let index = end; index >= 0; index--) {
+    const char = raw[index];
+    if (char === '"') {
+      let backslashes = 0;
+      for (let prev = index - 1; prev >= 0 && raw[prev] === '\\'; prev--) backslashes++;
+      if (backslashes % 2 === 0) inString = !inString;
+    } else if (!inString) {
+      if (char === ']' || char === '}') stack.push(char);
+      else if (char === '[' || char === '{') {
+        if (stack.pop() !== (char === '[' ? ']' : '}')) return -1;
+        if (stack.length === 0) return index;
+      }
+    }
+  }
+  return -1;
+}
+
 /** Extrae el JSON de una respuesta que puede venir con texto o bloques ```json alrededor. */
 export function extractJson(raw: string): string {
   const fenced = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
   if (fenced?.[1]) return fenced[1].trim();
   const start = raw.search(/[[{]/);
   if (start === -1) return raw.trim();
-  const open = raw[start];
-  const close = open === '[' ? ']' : '}';
-  const end = raw.lastIndexOf(close);
-  return end > start ? raw.slice(start, end + 1) : raw.slice(start);
+  const lastBracket = raw.lastIndexOf(']');
+  const lastBrace = raw.lastIndexOf('}');
+  const end = raw[start] === '[' ? lastBracket : lastBrace;
+  const original = end > start ? raw.slice(start, end + 1) : raw.slice(start);
+  if (isValidJson(original)) return original;
+
+  // Una cita como [1] invalida el primer candidato. Cada cierre final solo
+  // puede corresponder a una apertura válida: evita repetir JSON.parse para
+  // todos los corchetes de un texto largo y conserva el orden de los candidatos.
+  const candidates = [lastBracket, lastBrace]
+    .map((candidateEnd) => ({ start: matchingStart(raw, candidateEnd), end: candidateEnd }))
+    .filter((candidate) => candidate.start > start)
+    .sort((a, b) => a.start - b.start);
+  for (const candidate of candidates) {
+    const value = raw.slice(candidate.start, candidate.end + 1);
+    if (isValidJson(value)) return value;
+  }
+  return original;
 }
 
 /** Convierte "answer" en el índice de la opción correcta, o null si no se puede. */
