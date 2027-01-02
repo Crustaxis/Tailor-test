@@ -19,7 +19,8 @@ const interchangeQuestionSchema = z.object({
   options: z
     .array(z.string().trim().min(1, 'Hay una opción vacía'))
     .min(MIN_OPTIONS, `Hacen falta al menos ${MIN_OPTIONS} opciones`)
-    .max(MAX_OPTIONS, `Máximo ${MAX_OPTIONS} opciones`),
+    .max(MAX_OPTIONS, `Máximo ${MAX_OPTIONS} opciones`)
+    .refine((options) => new Set(options).size === options.length, 'Hay opciones repetidas'),
   /** Índice desde 0, letra ("B") o el texto exacto de la opción correcta. */
   answer: z.union([z.number().int(), z.string().trim().min(1)]),
   explanation: z.string().optional(),
