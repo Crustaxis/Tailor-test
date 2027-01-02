@@ -88,7 +88,12 @@ Thanks to everyone who has contributed!
 - [@lhtakagi](https://github.com/lhtakagi) — polished English README and German README ([#42](https://github.com/Crustaxis/Tailor-test/pull/42))
 - [@jeremyjpj0916](https://github.com/jeremyjpj0916) — AI prompt tests ([#45](https://github.com/Crustaxis/Tailor-test/pull/45))
 - [@sarthakshetty94](https://github.com/sarthakshetty94) — exam accessibility ([#46](https://github.com/Crustaxis/Tailor-test/pull/46))
-- [@MakaBaka67](https://github.com/MakaBaka67) — file name tests ([#47](https://github.com/Crustaxis/Tailor-test/pull/47))
+- [@MakaBaka67](https://github.com/MakaBaka67) — file name and shuffle tests ([#47](https://github.com/Crustaxis/Tailor-test/pull/47), [#63](https://github.com/Crustaxis/Tailor-test/pull/63))
+- [@DankOMaster](https://github.com/DankOMaster) — “M” shortcut, saving time when the app is hidden, tests and `.editorconfig` ([#57](https://github.com/Crustaxis/Tailor-test/pull/57), [#58](https://github.com/Crustaxis/Tailor-test/pull/58), [#59](https://github.com/Crustaxis/Tailor-test/pull/59), [#60](https://github.com/Crustaxis/Tailor-test/pull/60), [#82](https://github.com/Crustaxis/Tailor-test/pull/82))
+- [@Fr0styBox](https://github.com/Fr0styBox) — time limit and topic filter tests ([#61](https://github.com/Crustaxis/Tailor-test/pull/61))
+- [@Michelle632](https://github.com/Michelle632) — question list accessibility and tests ([#76](https://github.com/Crustaxis/Tailor-test/pull/76), [#79](https://github.com/Crustaxis/Tailor-test/pull/79), [#80](https://github.com/Crustaxis/Tailor-test/pull/80))
+- [@Enrilefty](https://github.com/Enrilefty) — Ctrl+C fix during exams and page name in the browser tab ([#77](https://github.com/Crustaxis/Tailor-test/pull/77), [#81](https://github.com/Crustaxis/Tailor-test/pull/81))
+- [@sar-kaar](https://github.com/sar-kaar) — time per question tests ([#78](https://github.com/Crustaxis/Tailor-test/pull/78))
 
 <!-- Al fusionar un PR de alguien nuevo, añade su línea aquí. -->
 
