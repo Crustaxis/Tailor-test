@@ -54,6 +54,8 @@ export function resolveAnswerIndex(answer: number | string, options: string[]): 
     return idx < options.length ? idx : null;
   }
   if (/^\d+$/.test(trimmed)) {
+    const exact = options.findIndex((option) => option.trim() === trimmed);
+    if (exact !== -1) return exact;
     const idx = Number(trimmed);
     return idx < options.length ? idx : null;
   }
