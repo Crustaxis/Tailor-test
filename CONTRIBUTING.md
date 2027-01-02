@@ -9,6 +9,7 @@ puede proponer cambios con un *fork* y un *pull request* (PR).
 > summary), comment *“I'll take it”* and open a pull request. Run `npm test && npm run build` before pushing.
 > Issues, comments and PRs in English are welcome. **First contribution? Please take just one issue**, so there are
 > tasks left for other newcomers. Once it is merged, feel free to take another.
+> **Experienced developer?** Look at [`intermediate`](https://github.com/Crustaxis/Tailor-test/labels/intermediate) and [`advanced`](https://github.com/Crustaxis/Tailor-test/labels/advanced).
 
 > 🐣 ¿Primera vez en GitHub? Empieza por la [guía rápida de 5 minutos](docs/PRIMERA-CONTRIBUCION.md).
 
@@ -17,6 +18,8 @@ puede proponer cambios con un *fork* y un *pull request* (PR).
 - **Programar**: busca los *issues* con la etiqueta
   [`good first issue`](https://github.com/Crustaxis/Tailor-test/labels/good%20first%20issue). Están pensados
   para una primera contribución y explican qué archivo tocar.
+- **¿Ya tienes experiencia?** Hay retos más grandes con las etiquetas [`intermediate`](https://github.com/Crustaxis/Tailor-test/labels/intermediate)
+  y [`advanced`](https://github.com/Crustaxis/Tailor-test/labels/advanced). Cuenta tu plan en el *issue* antes de programar y lo vemos juntos.
 - **Sin programar**: los *issues* con la etiqueta
   [`sin código`](https://github.com/Crustaxis/Tailor-test/labels/sin%20c%C3%B3digo) se hacen desde el
   navegador: bancos de preguntas, traducciones, documentación.
